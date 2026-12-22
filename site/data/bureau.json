@@ -1,0 +1,149 @@
+{
+  "nom": "HO architectes",
+  "societe": "HO ARCHITECTES sàrl",
+  "adresse": [
+    "7, rue de la Toison d’Or",
+    "L-2265 Luxembourg"
+  ],
+  "telephone": "+352 44 09 57",
+  "email": "info@hoarchitectes.lu",
+  "accueil": {
+    "projetUne": "lta-gilsdorf",
+    "photoPleineLargeur": false
+  },
+  "carte": {
+    "latitude": 49.6021787,
+    "longitude": 6.1156281
+  },
+  "equipe": [
+    {
+      "prenom": "Danièle",
+      "nom": "Hoffmann",
+      "role": "associée gérante",
+      "titre": "architecte diplômée",
+      "telephone": "",
+      "email": "",
+      "photo": ""
+    },
+    {
+      "prenom": "Julian",
+      "nom": "Christophe",
+      "role": "associé gérant",
+      "titre": "architecte diplômé",
+      "telephone": "",
+      "email": "",
+      "photo": ""
+    },
+    {
+      "prenom": "Pierre",
+      "nom": "Berleur",
+      "role": "",
+      "titre": "architecte diplômé",
+      "telephone": "",
+      "email": "",
+      "photo": ""
+    },
+    {
+      "prenom": "Marjerie",
+      "nom": "Breton",
+      "role": "",
+      "titre": "architecte diplômée",
+      "telephone": "",
+      "email": "",
+      "photo": ""
+    },
+    {
+      "prenom": "Joyce",
+      "nom": "Swaving",
+      "role": "",
+      "titre": "architecte diplômée",
+      "telephone": "",
+      "email": "",
+      "photo": ""
+    },
+    {
+      "prenom": "Asja",
+      "nom": "Vrazalic",
+      "role": "",
+      "titre": "architecte diplômée",
+      "telephone": "",
+      "email": "",
+      "photo": ""
+    },
+    {
+      "prenom": "Corentin",
+      "nom": "Reisch",
+      "role": "",
+      "titre": "architecte diplômé",
+      "telephone": "",
+      "email": "",
+      "photo": ""
+    },
+    {
+      "prenom": "Max",
+      "nom": "Samida",
+      "role": "",
+      "titre": "architecte diplômé",
+      "telephone": "",
+      "email": "",
+      "photo": ""
+    },
+    {
+      "prenom": "Thierry",
+      "nom": "Neu",
+      "role": "",
+      "titre": "architecte diplômé",
+      "telephone": "",
+      "email": "",
+      "photo": ""
+    },
+    {
+      "prenom": "Nathan",
+      "nom": "Debreux",
+      "role": "",
+      "titre": "architecte diplômé",
+      "telephone": "",
+      "email": "",
+      "photo": ""
+    },
+    {
+      "prenom": "Riad",
+      "nom": "Ramcilovic",
+      "role": "",
+      "titre": "architecte diplômé",
+      "telephone": "",
+      "email": "",
+      "photo": ""
+    }
+  ],
+  "historique": [
+    {
+      "annee": "1997",
+      "texte": "Association Danièle Hoffmann, architecte et Claude Schmitz, architecte"
+    },
+    {
+      "annee": "2002",
+      "texte": "Constitution du bureau Schmitz&Hoffmann, architectes sàrl"
+    },
+    {
+      "annee": "2013",
+      "texte": "Départ Claude Schmitz et reprise du bureau par Danièle Hoffmann, changement de dénomination du bureau en HO ARCHITECTES sàrl"
+    },
+    {
+      "annee": "2017",
+      "texte": "Julian Christophe devient associé de Danièle Hoffmann"
+    }
+  ],
+  "mentions": {
+    "rcs": "",
+    "tva": "",
+    "autorisationEtablissement": "",
+    "ordre": "",
+    "hebergeurNom": "",
+    "hebergeurAdresse": ""
+  },
+  "mesureAudience": {
+    "nom": "",
+    "script": ""
+  }
+}
