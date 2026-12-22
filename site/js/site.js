@@ -10,8 +10,7 @@ const url = (p, photo) => `photos/${encodeURIComponent(p.id)}/${encodeURICompone
 const lien = (p) => `projet.html?id=${encodeURIComponent(p.id)}`;
 const couverture = (p) => p.couverture || p.photos[0];
 
-// Les deux lettres du logo, tracées en contour.
-const formeO = '<svg class="forme" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.5" pathLength="1" stroke-width="3"/></svg>';
+// Le H du logo, tracé en contour.
 const formeH = '<svg class="forme" viewBox="-1.5 -1.5 96 65" aria-hidden="true"><path pathLength="1" stroke-width="2" d="M0 0h10v26h73V0h10v62H83V36H10v26H0z"/></svg>';
 
 async function charger(nom) {
@@ -55,7 +54,6 @@ function accueil(b, projets) {
       <div class="une-texte"><h1><a href="${lien(une)}">${esc(une.titre)}</a></h1>
         <p>${esc(une.resume)}</p><p>${esc(une.annees)}</p></div>
       <a class="une-photo" href="${lien(une)}" tabindex="-1" aria-hidden="true"><img src="${esc(url(une, couverture(une)))}" alt="" fetchpriority="high"></a>
-      <i class="filet"></i>${formeO}
     </section>
     <div class="bande"><h2>Projets</h2><a class="lien" href="projets.html">Voir les ${projets.length} projets</a></div>
     <div class="mosaique"></div>`;

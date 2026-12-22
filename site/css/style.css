@@ -3,7 +3,7 @@
   --ardoise:#455560;   /* le O du logo */
   --taupe:#8a7a67;     /* le H du logo */
   --encre:#2f3c45; --gris:#53616a; --filet:#cdd5d9; --blanc:#fff;
-  --aplat:#dde4e7;     /* ardoise très clair, grands aplats */
+  --aplat:#455560;     /* grands fonds : le bleu exact du logo */
   --marge:clamp(20px,3.4vw,56px); --joint:6px;
   --axe:calc(2*var(--marge) + (100% - 3*var(--marge))*.25); /* bord gauche des photos */
   --doux:cubic-bezier(.3,0,.1,1);
@@ -33,15 +33,14 @@ h2{font-size:clamp(30px,3.4vw,50px)}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--taupe);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--doux)}
 .nav a:hover::after,.nav a[aria-current]::after{transform:scaleX(1)}
 
-/* Aplat, filets de construction et lettres du logo en contour */
+/* Aplat bleu et H du logo en contour */
 .plan{position:relative;z-index:0}
 .plan::before{content:"";position:absolute;z-index:-1;top:-400px;bottom:calc(-1*var(--marge));left:var(--axe);right:0;background:var(--aplat);border-left:1px solid var(--taupe)}
 .projet.plan::before{bottom:0}
+@media(min-width:1001px){body:has(.plan) .nav{color:#fff}body:has(.plan) .nav a::after{background:#fff}body:has(.plan) .nav :focus-visible{outline-color:#fff}}
 .forme{position:absolute;pointer-events:none;overflow:visible;fill:none;stroke:var(--ardoise)}
 .forme [pathLength]{stroke-dasharray:1;animation:trace 1.6s var(--doux) both}
 @keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.une .forme{left:var(--axe);top:34%;width:clamp(150px,17vw,260px);transform:translate(-50%,-50%);z-index:1}
-.filet{position:absolute;left:0;right:0;top:34%;height:1px;background:var(--taupe);z-index:1;pointer-events:none}
 
 /* Photo d'ouverture */
 .une{display:grid;grid-template-columns:3fr 9fr;gap:var(--marge);padding:0 var(--marge);align-items:end}
@@ -52,7 +51,7 @@ h2{font-size:clamp(30px,3.4vw,50px)}
 .une-texte p{color:var(--gris)}
 .une.large{grid-template-columns:1fr;padding:0;gap:24px}
 .une.large .une-photo{order:-1}.une.large .une-photo img{height:82vh;max-height:none;aspect-ratio:auto}
-.une.large .forme,.une.large .filet,.une.large::before{display:none}
+.une.large::before{display:none}
 .une.large .une-texte{margin:0 var(--marge);max-width:520px}
 
 /* Mosaïque : positions calculées par js/mosaique.js */
@@ -108,29 +107,31 @@ h2{font-size:clamp(30px,3.4vw,50px)}
 .bouton{display:inline-block;padding:11px 20px;border:1px solid var(--ardoise);color:var(--ardoise);transition:background .3s,color .3s}
 .bouton:hover,.bouton.plein{background:var(--ardoise);color:#fff}.bouton.plein:hover{background:var(--encre)}
 
-/* Fiches : portrait à gauche. Au survol, le disque du logo remplit le texte et la barre du H se trace. */
+/* Fiches : portrait à gauche, fond bleu du logo. Au survol, le disque du logo remplit le texte et la barre du H se trace. */
 .fiches{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--joint);padding:0 var(--marge)}
-.fiche{grid-column:span 2;display:grid;grid-template-columns:2fr 3fr;background:var(--aplat);overflow:hidden}
+.fiche{grid-column:span 2;display:grid;grid-template-columns:2fr 3fr;background:var(--aplat);color:#fff;overflow:hidden}
+.fiche :is(h3,.role){color:#fff}
 .fiche.associe{grid-column:span 3}
 .portrait{overflow:hidden;aspect-ratio:3/4;height:100%;width:100%}
 .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform .9s var(--doux)}
 .infos{--r:10px;--x:calc(100% - 28px);--y:calc(100% - 85px);position:relative;isolation:isolate;min-width:0;padding:18px 18px 18px 20px;display:flex;flex-direction:column;transition:color .35s .05s}
 .associe .infos{--r:15px;--x:calc(100% - 43px);--y:calc(100% - 93px);padding:26px 28px}
-.infos::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ardoise);clip-path:circle(var(--r) at var(--x) var(--y));transition:clip-path .75s var(--doux)}
+.infos::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff;clip-path:circle(var(--r) at var(--x) var(--y));transition:clip-path .75s var(--doux)}
 .fiche h3{font-size:clamp(22px,1.9vw,28px);transition:color .35s .05s;overflow-wrap:break-word}
 .fiche.associe h3{font-size:clamp(28px,3.4vw,50px)}
 .fiche h3 span{display:block}
-.fiche .role{margin:10px 0 20px;font-size:15px;line-height:1.3;color:var(--gris);transition:color .35s}
+.fiche .role{margin:10px 0 20px;font-size:15px;line-height:1.3;transition:color .35s}
 .fiche .role::first-letter{text-transform:uppercase}
 .fiche .coord{margin-top:auto;padding:14px 0 0;font-size:15px;line-height:22px;position:relative}
 .fiche .coord::before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:var(--taupe);transform:scaleX(.16);transform-origin:left;transition:transform .75s var(--doux)}
 .fiche .coord a{display:block;width:fit-content;padding:2px 0;overflow-wrap:anywhere}
 .fiche .coord a:hover{text-decoration:underline;text-underline-offset:4px}
-.fiche:is(:hover,:focus-within) :is(.infos,h3,.role){color:#fff}
+.fiche:is(:hover,:focus-within) :is(.infos,h3,.role){color:var(--ardoise)}
 .fiche:is(:hover,:focus-within) .infos::before{clip-path:circle(150% at var(--x) var(--y))}
 .fiche:is(:hover,:focus-within) .coord::before{transform:scaleX(1)}
 .fiche:is(:hover,:focus-within) .portrait img{transform:scale(1.03)}
-.fiche:focus-within :focus-visible{outline-color:#fff}
+.fiche{box-shadow:inset 0 0 0 1px var(--aplat)}
+.fiche:is(:hover,:focus-within) .infos{box-shadow:inset 0 0 0 1px var(--aplat)}
 
 .dates{padding:0 var(--marge)}
 .dates li{display:grid;grid-template-columns:3fr 9fr;gap:var(--marge);padding:18px 0;border-top:1px solid var(--filet)}
@@ -160,7 +161,10 @@ h2{font-size:clamp(30px,3.4vw,50px)}
 [hidden]{display:none!important}
 
 @media(max-width:1200px){.fiche .coord{font-size:14px}.infos{padding-right:12px}}
-@media(max-width:1000px){.fiche{grid-column:span 3}.une,.projet,.recit,.contact{grid-template-columns:1fr}.plan::before{left:0;border:0}.une .forme{left:25%;top:26%}.filet{top:26%}.recit>.forme{display:none}.une-photo{order:-1}.recit>div{grid-column:1}.projet{gap:28px}}
+@media(max-width:1000px){.fiche{grid-column:span 3}.une,.projet,.recit,.contact{grid-template-columns:1fr}.plan::before{left:0;border:0;top:0}
+  .plan{--encre:#fff;--ardoise:#fff;--gris:#fff;--filet:#ffffff4d;color:#fff;padding-top:var(--marge)}.plan :focus-visible{outline-color:#fff}
+  .plan .carte{--ardoise:#455560;color:#2f3c45}
+  .recit>.forme{display:none}.une-photo{order:-1}.recit>div{grid-column:1}.projet{gap:28px}}
 @media(max-width:620px){
   .entete{padding:22px var(--marge) 26px}.entete img{width:104px}.nav{gap:22px}
   .fiche,.fiche.associe{grid-column:1/-1}.associe .infos{padding:20px 12px 18px 20px;--x:calc(100% - 27px);--y:calc(100% - 85px)}
