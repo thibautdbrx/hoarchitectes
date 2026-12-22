@@ -146,8 +146,8 @@ h2{font-size:clamp(30px,3.4vw,50px)}
 .legal section>div{max-width:68ch}.legal p,.legal ul{margin-bottom:1em}
 
 /* Pied et cookies */
-.pied{display:flex;flex-wrap:wrap;gap:8px 28px;margin:clamp(64px,8vw,120px) var(--marge) 0;padding:20px 0 28px;border-top:1px solid var(--filet);font-size:14px;color:var(--gris)}
-.pied :first-child{margin-right:auto}.pied a:hover,.pied button:hover{color:var(--encre)}
+.pied{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 28px;margin:clamp(64px,8vw,120px) var(--marge) 0;padding:20px 0 28px;border-top:1px solid var(--filet);font-size:14px;color:var(--gris)}
+.pied button{line-height:inherit}.pied>:first-child{margin-right:auto}.pied a:hover,.pied button:hover{color:var(--encre)}
 .cookies{position:fixed;right:var(--marge);bottom:var(--marge);z-index:5;width:min(440px,calc(100vw - 2*var(--marge)));max-height:calc(100vh - 40px);overflow:auto;background:#fff;border:1px solid var(--filet);border-top:3px solid var(--taupe);padding:22px 24px;font-size:15px;animation:monte .5s var(--doux)}
 .cookies h2{font-size:24px;margin-bottom:8px}
 .cookies .choix{border-top:1px solid var(--filet);padding:12px 0;display:grid;grid-template-columns:1fr auto;gap:2px 16px}

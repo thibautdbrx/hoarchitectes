@@ -45,6 +45,7 @@ Puis ouvrir http://localhost:4173. Un double-clic sur `index.html` ne suffit pas
 - `equipe` → `photo` : déposer le portrait dans `site/photos/equipe/` et écrire son nom, par exemple `"photo": "portrait-3.jpg"`. Vide, la photo par défaut s'affiche. Format conseillé : vertical 3/4, 900 px de large. Les portraits `portrait-1.jpg` à `portrait-9.jpg` viennent du montage de l'ancien site (ordre : `portraits-numerotes.png`).
 - `accueil.projetUne` : projet en ouverture. `photoPleineLargeur` : `true` une fois les photos HD en place.
 - `mentions` : à compléter avant la mise en ligne. Les champs vides ne s'affichent pas.
+- `maquette` : mention « Proposition de refonte » en bas de page. Vider `texte` pour la retirer.
 - `mesureAudience` : nom et adresse du script de statistiques. Il n'est chargé qu'après accord du visiteur.
 
 ## Police Univers LT Std

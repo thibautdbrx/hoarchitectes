@@ -145,5 +145,9 @@
   "mesureAudience": {
     "nom": "",
     "script": ""
+  },
+  "maquette": {
+    "texte": "Proposition de refonte, site officiel :",
+    "lien": "https://www.hoarchitectes.lu"
   }
 }

@@ -32,7 +32,7 @@ function cadre(b) {
       </nav>
     </header>`);
   document.body.insertAdjacentHTML("beforeend", `
-    <footer class="pied"><span>© ${esc(b.nom)}</span>
+    <footer class="pied"><span>© ${esc(b.nom)}${b.maquette?.texte ? `<br>${esc(b.maquette.texte)} <a class="lien" href="${esc(b.maquette.lien)}">${esc(b.maquette.lien.replace(/^https?:\/\/(www\.)?/, ""))}</a>` : ""}</span>
       <a href="mentions-legales.html">Mentions légales</a>
       <button type="button" id="gerer">Gérer les cookies</button></footer>`);
   $("#gerer").onclick = () => cookies.ouvrir(true);
