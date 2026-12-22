@@ -52,3 +52,9 @@ Puis ouvrir http://localhost:4173. Un double-clic sur `index.html` ne suffit pas
 Police commerciale : une licence web est nécessaire. Déposer dans `site/fonts/` :
 `UniversLTStd-Light.woff2`, `UniversLTStd.woff2`, `UniversLTStd-Bold.woff2`.
 En attendant, le site utilise Helvetica Neue ou Arial.
+
+## Mise en ligne
+
+Chaque modification de la branche `main` publie automatiquement le site sur https://thibautdebreux.fr/hoarchitectes/ en une ou deux minutes.
+
+Cette version demande aux moteurs de recherche de ne pas l'indexer. Pour le site définitif, supprimer la ligne `<meta name="robots" content="noindex">` dans chaque page HTML de `site/`.
