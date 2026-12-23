@@ -8,7 +8,31 @@
   "telephone": "+352 44 09 57",
   "email": "info@hoarchitectes.lu",
   "accueil": {
-    "projetUne": "lta-gilsdorf",
+    "titre": "Habitat et bâtiments publics au Luxembourg, depuis 1997",
+    "presentation": "Nous construisons, transformons et rénovons des maisons, des logements, des écoles, des foyers et des ateliers.",
+    "ouverture": [
+      {
+        "projet": "lta-gilsdorf",
+        "photo": "01.jpg"
+      },
+      {
+        "projet": "kehlen",
+        "photo": "01.jpg"
+      },
+      {
+        "projet": "auvent-cimetiere-bertrange",
+        "photo": "06.jpg"
+      },
+      {
+        "projet": "bereldange",
+        "photo": "03.jpg"
+      },
+      {
+        "projet": "capellen-kannerhaus",
+        "photo": "08.jpg"
+      }
+    ],
+    "avantApres": "keispelt",
     "photoPleineLargeur": false
   },
   "carte": {

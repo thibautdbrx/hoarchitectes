@@ -12,7 +12,7 @@ function lire() {
   return null;
 }
 export const accepte = (type) => !!lire()?.[type];
-export const surChangement = (f) => abonnes.push(f);
+export const surChangement = (f) => { abonnes.push(f); return () => abonnes.splice(abonnes.indexOf(f), 1); };
 
 export function enregistrer(choix) {
   const avant = lire();
