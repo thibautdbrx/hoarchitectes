@@ -138,12 +138,19 @@ h2{font-size:clamp(30px,3.4vw,50px)}
 .contour path{fill:#ffffff12;stroke:#fff;stroke-width:.35;stroke-linejoin:round}
 .point{position:absolute;width:24px;height:24px;margin:-12px;display:grid;place-items:center}
 .point::before{content:"";width:11px;height:11px;border-radius:50%;background:#fff;transition:transform .35s var(--doux),background .3s}
-.point:hover,.point[aria-pressed=true]{z-index:2}
+.point:hover,.point.actif{z-index:2}
 .point:hover::before{transform:scale(1.5)}
-.point[aria-pressed=true]::before{transform:scale(1.9);background:var(--taupe);box-shadow:0 0 0 1px #fff}
+.point.actif::before{transform:scale(1.9);background:var(--taupe);box-shadow:0 0 0 1px #fff}
 .point span{position:absolute;left:28px;top:50%;translate:0 -50%;white-space:nowrap;font-weight:700;font-size:15px;line-height:1;padding:5px 7px;background:#fff;color:var(--ardoise);opacity:0;pointer-events:none;transition:opacity .2s}
-.point:is(:hover,:focus-visible,[aria-pressed=true]) span{opacity:1}
+.point:is(:hover,:focus-visible,.actif) span{opacity:1}
 .contour:has(.point:hover) .point:not(:hover) span{opacity:0}
+.point[aria-expanded=true] span{opacity:0!important}
+.choix{position:absolute;z-index:3;width:max-content;max-width:min(270px,100%);background:#fff;color:var(--encre);border-top:3px solid var(--taupe)}
+.choix a{display:block;padding:10px 14px;font-size:15px;line-height:1.3}
+.choix a+a{border-top:1px solid var(--filet)}
+.choix small{display:block;font-size:13px;color:var(--gris)}
+.choix a:is(:hover,:focus-visible){background:var(--ardoise);color:#fff}.choix a:is(:hover,:focus-visible) small{color:#fff}
+.choix a:focus-visible{outline:2px solid var(--taupe);outline-offset:-4px}
 .apercu{min-width:0}
 .apercu .vue{display:block;overflow:hidden}.apercu .vue img{width:100%;aspect-ratio:3/2;object-fit:cover;animation:parait .4s ease-out}
 .apercu h3{color:#fff;font-size:clamp(28px,3vw,46px);margin:20px 0 12px}

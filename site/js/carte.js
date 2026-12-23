@@ -27,16 +27,34 @@ export async function carte(conteneur, projets) {
   conteneur.innerHTML = `<div class="pays">
       <div class="contour" style="aspect-ratio:${w.toFixed(2)}/100">
         <svg viewBox="-.5 -.5 ${(w + 1).toFixed(2)} 101" preserveAspectRatio="none" aria-hidden="true"><path d="${trace}" pathLength="1"/></svg>
-        ${L.map((l, i) => `<button type="button" class="point" data-i="${i}" style="left:${(pts[i].x / w * 100).toFixed(2)}%;top:${pts[i].y.toFixed(2)}%" aria-label="${esc(l.nom)}, ${l.projets.length} projet${l.projets.length > 1 ? "s" : ""}"><span>${esc(l.nom)}</span></button>`).join("")}
+        ${L.map((l, i) => {
+          const style = `style="left:${(pts[i].x / w * 100).toFixed(2)}%;top:${pts[i].y.toFixed(2)}%"`, n = l.projets.length;
+          return n === 1
+            ? `<a class="point" data-i="${i}" ${style} href="${lien(l.projets[0])}" aria-label="${esc(l.nom)}, ${esc(l.projets[0].resume)}"><span>${esc(l.nom)}</span></a>`
+            : `<button type="button" class="point" data-i="${i}" ${style} aria-expanded="false" aria-label="${esc(l.nom)}, ${n} projets"><span>${esc(l.nom)}</span></button><div class="choix" data-pour="${i}" hidden></div>`;
+        }).join("")}
       </div>
       <div class="apercu" aria-live="polite"></div>
       <p class="source">Contour du pays : © <a class="lien" href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. Projets situés au niveau de la localité.</p>
     </div>`;
+  const fermer = () => $$(".choix:not([hidden])", conteneur).forEach((c) => { c.hidden = true; c.previousElementSibling.setAttribute("aria-expanded", "false"); });
+  // Plusieurs projets au même endroit : la liste s'ouvre contre le point, sans sortir de la carte.
+  const proposer = (b) => {
+    const i = +b.dataset.i, c = b.nextElementSibling, ouvert = !c.hidden;
+    fermer();
+    if (ouvert) return;
+    const x = pts[i].x / w * 100, y = pts[i].y, haut = y > 70;
+    c.innerHTML = L[i].projets.map((p) => `<a href="${lien(p)}">${esc(p.resume)}<small>${esc(p.annees)}</small></a>`).join("");
+    c.style.cssText = `left:${x}%;translate:-${x}% ${haut ? "-100%" : "0"};top:calc(${y}% ${haut ? "-" : "+"} 16px)`;
+    c.hidden = false;
+    b.setAttribute("aria-expanded", "true");
+  };
   const choisir = (i) => {
     const l = L[i], p = l.projets[0], boite = $(".apercu", conteneur);
     if (boite.dataset.i === String(i)) return;
     boite.dataset.i = i;
-    $$(".point", conteneur).forEach((b, j) => b.setAttribute("aria-pressed", j === i));
+    fermer();
+    $$(".point", conteneur).forEach((b, j) => b.classList.toggle("actif", j === i));
     boite.innerHTML = `<a class="vue" href="${lien(p)}" data-projet="${esc(p.id)}" tabindex="-1" aria-hidden="true"><img src="${esc(url(p, couverture(p)))}" alt=""></a>
       <h3>${esc(l.nom)}</h3><ul>${l.projets.map((x) => `<li><a href="${lien(x)}" data-photo="${esc(url(x, couverture(x)))}"><span>${esc(x.resume)}</span><small>${esc(x.annees)}</small></a></li>`).join("")}</ul>`;
     // Plusieurs projets au même endroit : l'image suit le lien survolé.
@@ -44,8 +62,23 @@ export async function carte(conteneur, projets) {
       const v = $(".vue", boite); v.href = a.href; $("img", v).src = a.dataset.photo;
     })));
   };
-  conteneur.onclick = conteneur.onmouseover = conteneur.onfocusin = null;
-  for (const b of $$(".point", conteneur)) for (const e of ["click", "mouseenter", "focus"]) b.addEventListener(e, () => choisir(+b.dataset.i));
+  // Souris et clavier : le point ouvre le projet. Au doigt, un premier appui montre l'aperçu, le second ouvre.
+  let doigt = false, dejaVu = false;
+  for (const b of $$(".point", conteneur)) {
+    for (const e of ["mouseenter", "focus"]) b.addEventListener(e, () => choisir(+b.dataset.i));
+    b.addEventListener("pointerdown", (e) => { doigt = e.pointerType === "touch"; dejaVu = b.classList.contains("actif"); });
+    b.addEventListener("click", (e) => {
+      choisir(+b.dataset.i);
+      if (b.nextElementSibling?.matches(".choix")) proposer(b);
+      else if (doigt && !dejaVu) e.preventDefault();
+      doigt = false;
+    });
+  }
+  conteneur.onclick = (e) => { if (!e.target.closest(".point, .choix")) fermer(); };
+  conteneur.onkeydown = (e) => {
+    const c = e.key === "Escape" && $(".choix:not([hidden])", conteneur);
+    if (c) { fermer(); c.previousElementSibling.focus(); }
+  };
   if (L.length) choisir(Math.max(0, L.findIndex((l) => l.projets.length === Math.max(...L.map((x) => x.projets.length)))));
   else conteneur.innerHTML = "<p>Aucun projet situé sur la carte.</p>";
 }
