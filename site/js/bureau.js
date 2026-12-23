@@ -11,12 +11,12 @@ export function contact(main, { b }) {
   };
   main.innerHTML = `
     <div class="bande haut"><h1>Contact</h1></div>
-    <section class="contact plan"><address><p>${b.adresse.map(esc).join("<br>")}</p>
+    <section class="contact"><address><p>${b.adresse.map(esc).join("<br>")}</p>
       <p><a class="lien" href="tel:${esc(tel(b.telephone))}">${esc(b.telephone)}</a><br><a class="lien" href="mailto:${esc(b.email)}">${esc(b.email)}</a></p>${formeH}</address>
       <div class="carte"></div></section>
-    <div class="bande"><h2>Équipe</h2></div><ul class="fiches">${b.equipe.map(fiche).join("")}</ul>
-    <div class="bande"><h2>Historique</h2></div>
-    <ol class="dates">${b.historique.map((h) => `<li><b>${esc(h.annee)}</b><p>${esc(h.texte)}</p></li>`).join("")}</ol>`;
+    <section class="volet"><h2>Équipe</h2><ul class="fiches">${b.equipe.map(fiche).join("")}</ul></section>
+    <section class="volet"><h2>Historique</h2>
+    <ol class="dates">${b.historique.map((h) => `<li><b>${esc(h.annee)}</b><p>${esc(h.texte)}</p></li>`).join("")}</ol></section>`;
   const plan = () => {
     const { latitude: y, longitude: x } = b.carte;
     $(".carte").innerHTML = cookies.accepte("carte")
